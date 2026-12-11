@@ -1,0 +1,290 @@
+{
+  "entities": {
+    "StockItem": {
+      "title": "StockItem",
+      "description": "A dry fodder stock product displayed in the bilingual Available Dry Fodder Stock section and managed via the Admin CMS.",
+      "type": "object",
+      "properties": {
+        "order": {
+          "type": "number",
+          "description": "Display sort order starting from 1."
+        },
+        "nameEn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "English product name."
+        },
+        "nameMr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Marathi product name."
+        },
+        "quantityEn": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Available stock quantity in English (may be empty if unpopulated)."
+        },
+        "quantityMr": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Available stock quantity in Marathi (may be empty if unpopulated)."
+        },
+        "packingEn": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Packing description in English (e.g. 50 kg Packing)."
+        },
+        "packingMr": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Packing description in Marathi (e.g. 50 किलो पॅकिंग)."
+        },
+        "available": {
+          "type": "boolean",
+          "description": "Whether the product is currently in stock."
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 200000,
+          "description": "Optional product photo path, HTTPS URL, or compressed data URI uploaded by admin."
+        },
+        "graphicType": {
+          "type": "string",
+          "enum": [
+            "soya",
+            "punjab_wheat",
+            "kadba",
+            "silage",
+            "bhopal_wheat",
+            "tur_phalli",
+            "tur_bhusa",
+            "chana",
+            "haripatti",
+            "tush",
+            "generic"
+          ],
+          "description": "Representative agricultural graphic identifier used when no photo is set."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "order",
+        "nameEn",
+        "nameMr",
+        "quantityEn",
+        "quantityMr",
+        "packingEn",
+        "packingMr",
+        "available",
+        "imageUrl",
+        "graphicType",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OwnerProfile": {
+      "title": "OwnerProfile",
+      "description": "Editable company owner profile displayed in the 'आमच्या कंपनीचे मालक' / 'Our Company Owner' section.",
+      "type": "object",
+      "properties": {
+        "fullNameMr": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Owner full name in Marathi."
+        },
+        "fullNameEn": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Owner full name in English."
+        },
+        "roleMr": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Owner role in the company (Marathi)."
+        },
+        "roleEn": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Owner role in the company (English)."
+        },
+        "introMr": {
+          "type": "string",
+          "maxLength": 800,
+          "description": "Short introduction about the owner in Marathi."
+        },
+        "introEn": {
+          "type": "string",
+          "maxLength": 800,
+          "description": "Short introduction about the owner in English."
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 200000,
+          "description": "Owner photograph URL or compressed uploaded image."
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 24,
+          "pattern": "^[0-9+\\-\\s]*$",
+          "description": "Direct call number displayed in owner card."
+        },
+        "whatsapp": {
+          "type": "string",
+          "maxLength": 24,
+          "pattern": "^[0-9+\\-\\s]*$",
+          "description": "WhatsApp contact number."
+        },
+        "locationMr": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Location in Marathi."
+        },
+        "locationEn": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Location in English."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "fullNameMr",
+        "fullNameEn",
+        "roleMr",
+        "roleEn",
+        "introMr",
+        "introEn",
+        "photoUrl",
+        "phone",
+        "whatsapp",
+        "locationMr",
+        "locationEn",
+        "updatedAt"
+      ]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Wholesale fodder rate enquiry submitted by a customer. Contains customer PII and is strictly admin-only for reads.",
+      "type": "object",
+      "properties": {
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Customer or farm name."
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 24,
+          "pattern": "^[0-9+\\-\\s]+$",
+          "description": "Customer mobile or WhatsApp number."
+        },
+        "product": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Requested fodder product."
+        },
+        "quantity": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Approximate order quantity."
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Delivery city or district."
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Additional enquiry notes."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "contacted", "closed"],
+          "description": "Admin follow-up status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "customerName",
+        "phone",
+        "product",
+        "quantity",
+        "city",
+        "message",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Authorized CMS administrator document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "Admin email address."
+        },
+        "addedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "UID of admin who added this record."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": ["email", "addedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/stockItems/{stockItemId}": {
+      "schema": { "$ref": "#/entities/StockItem" },
+      "description": "Publicly readable, admin-writable dry fodder stock catalog."
+    },
+    "/siteProfile/{profileId}": {
+      "schema": { "$ref": "#/entities/OwnerProfile" },
+      "description": "Single-document company owner profile at /siteProfile/owner."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/Enquiry" },
+      "description": "Customer wholesale rate enquiries (public create, admin-only read/update/delete)."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Authorized admin UIDs for CMS management."
+    }
+  }
+}

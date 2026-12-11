@@ -1,0 +1,299 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 1: Global Default-Deny Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Pillar 3: Reusable Hardened Global Primitives
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'sameer.thasal31dec@gmail.com' ||
+        request.auth.token.email == 'shreesaianimalfeed123@gmail.com' ||
+        request.auth.token.email == 'thasalsameer4@gmail.com'
+      );
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedUser()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // Pillar 2: Entity Validation Blueprints
+    function isValidStockItem(data) {
+      return data.keys().hasAll([
+          'order',
+          'nameEn',
+          'nameMr',
+          'quantityEn',
+          'quantityMr',
+          'packingEn',
+          'packingMr',
+          'available',
+          'imageUrl',
+          'graphicType',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'order',
+          'nameEn',
+          'nameMr',
+          'quantityEn',
+          'quantityMr',
+          'packingEn',
+          'packingMr',
+          'available',
+          'imageUrl',
+          'graphicType',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.order is int && data.order >= 1 && data.order <= 1000
+        && data.nameEn is string && data.nameEn.size() >= 1 && data.nameEn.size() <= 120
+        && data.nameMr is string && data.nameMr.size() >= 1 && data.nameMr.size() <= 120
+        && data.quantityEn is string && data.quantityEn.size() <= 80
+        && data.quantityMr is string && data.quantityMr.size() <= 80
+        && data.packingEn is string && data.packingEn.size() <= 80
+        && data.packingMr is string && data.packingMr.size() <= 80
+        && data.available is bool
+        && data.imageUrl is string && data.imageUrl.size() <= 200000
+        && data.graphicType is string
+        && data.graphicType.size() >= 1
+        && data.graphicType.size() <= 32
+        && data.graphicType in [
+          'soya',
+          'punjab_wheat',
+          'kadba',
+          'silage',
+          'bhopal_wheat',
+          'tur_phalli',
+          'tur_bhusa',
+          'chana',
+          'haripatti',
+          'tush',
+          'generic'
+        ]
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidOwnerProfile(data) {
+      return data.keys().hasAll([
+          'fullNameMr',
+          'fullNameEn',
+          'roleMr',
+          'roleEn',
+          'introMr',
+          'introEn',
+          'photoUrl',
+          'phone',
+          'whatsapp',
+          'locationMr',
+          'locationEn',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'fullNameMr',
+          'fullNameEn',
+          'roleMr',
+          'roleEn',
+          'introMr',
+          'introEn',
+          'photoUrl',
+          'phone',
+          'whatsapp',
+          'locationMr',
+          'locationEn',
+          'updatedAt'
+        ])
+        && data.fullNameMr is string && data.fullNameMr.size() <= 120
+        && data.fullNameEn is string && data.fullNameEn.size() <= 120
+        && data.roleMr is string && data.roleMr.size() <= 160
+        && data.roleEn is string && data.roleEn.size() <= 160
+        && data.introMr is string && data.introMr.size() <= 800
+        && data.introEn is string && data.introEn.size() <= 800
+        && data.photoUrl is string && data.photoUrl.size() <= 200000
+        && data.phone is string && data.phone.size() <= 24 && data.phone.matches('^[0-9+\\-\\s]*$')
+        && data.whatsapp is string && data.whatsapp.size() <= 24 && data.whatsapp.matches('^[0-9+\\-\\s]*$')
+        && data.locationMr is string && data.locationMr.size() <= 160
+        && data.locationEn is string && data.locationEn.size() <= 160
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidEnquiry(data) {
+      return data.keys().hasAll([
+          'customerName',
+          'phone',
+          'product',
+          'quantity',
+          'city',
+          'message',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'customerName',
+          'phone',
+          'product',
+          'quantity',
+          'city',
+          'message',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 120
+        && data.phone is string && data.phone.size() >= 7 && data.phone.size() <= 24 && data.phone.matches('^[0-9+\\-\\s]+$')
+        && data.product is string && data.product.size() >= 1 && data.product.size() <= 120
+        && data.quantity is string && data.quantity.size() <= 80
+        && data.city is string && data.city.size() <= 120
+        && data.message is string && data.message.size() <= 1000
+        && data.status is string && data.status.size() >= 1 && data.status.size() <= 20
+        && data.status in ['new', 'contacted', 'closed']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminMember(data) {
+      return data.keys().hasAll(['email', 'addedBy', 'createdAt'])
+        && data.keys().hasOnly(['email', 'addedBy', 'createdAt'])
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && data.addedBy is string && data.addedBy.size() >= 1 && data.addedBy.size() <= 128
+        && data.addedBy == request.auth.uid
+        && data.createdAt is timestamp;
+    }
+
+    // Collection: Available Dry Fodder Stock (public catalog, admin-managed)
+    match /stockItems/{stockItemId} {
+      allow get: if isValidId(stockItemId);
+      allow list: if resource.data.order >= 1;
+      allow create: if isSignedIn()
+        && isValidId(stockItemId)
+        && isValidStockItem(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isSignedIn()
+        && isValidId(stockItemId)
+        && isValidStockItem(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly([
+            'order',
+            'nameEn',
+            'nameMr',
+            'quantityEn',
+            'quantityMr',
+            'packingEn',
+            'packingMr',
+            'available',
+            'imageUrl',
+            'graphicType',
+            'updatedAt'
+          ])
+        );
+      allow delete: if isSignedIn()
+        && isValidId(stockItemId)
+        && isAdmin();
+    }
+
+    // Collection: Company Owner Profile (single public document: /siteProfile/owner)
+    match /siteProfile/{profileId} {
+      allow get: if profileId == 'owner';
+      allow list: if false;
+      allow create: if isSignedIn()
+        && profileId == 'owner'
+        && isValidOwnerProfile(incoming())
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isSignedIn()
+        && profileId == 'owner'
+        && isValidOwnerProfile(incoming())
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly([
+            'fullNameMr',
+            'fullNameEn',
+            'roleMr',
+            'roleEn',
+            'introMr',
+            'introEn',
+            'photoUrl',
+            'phone',
+            'whatsapp',
+            'locationMr',
+            'locationEn',
+            'updatedAt'
+          ])
+        );
+      allow delete: if false;
+    }
+
+    // Collection: Wholesale Enquiries (PII isolated to admins; public create with strict bounds)
+    match /enquiries/{enquiryId} {
+      allow get: if isSignedIn() && isValidId(enquiryId) && isAdmin();
+      allow list: if isSignedIn() && isAdmin();
+      allow create: if isValidId(enquiryId)
+        && isValidEnquiry(incoming())
+        && incoming().status == 'new'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isSignedIn()
+        && isValidId(enquiryId)
+        && isValidEnquiry(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (existing().status != 'closed' || isAdmin())
+        && (
+          isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly([
+            'status',
+            'updatedAt'
+          ])
+        );
+      allow delete: if isSignedIn() && isValidId(enquiryId) && isAdmin();
+    }
+
+    // Collection: Admin Members (strictly admin-managed; prevents self-assignment)
+    match /admins/{adminUid} {
+      allow get: if isSignedIn() && isValidId(adminUid) && (request.auth.uid == adminUid || isAdmin());
+      allow list: if isSignedIn() && isAdmin();
+      allow create: if isSignedIn()
+        && isValidId(adminUid)
+        && isValidAdminMember(incoming())
+        && incoming().createdAt == request.time
+        && isAdmin();
+      allow update: if false;
+      allow delete: if isSignedIn() && isValidId(adminUid) && isAdmin();
+    }
+  }
+}

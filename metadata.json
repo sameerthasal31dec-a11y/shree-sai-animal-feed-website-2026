@@ -1,0 +1,6 @@
+{
+  "name": "Shree Sai Animal Feed & Fodder Company",
+  "description": "Direct wholesale dry fodder and animal feed supplier from Sangamner, Ahilyanagar, Maharashtra with all-India transport and live stock management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
