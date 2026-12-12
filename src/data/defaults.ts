@@ -1,19 +1,20 @@
 import { OwnerProfile, StockItem } from '../types';
 
-export const HERO_WAREHOUSE_IMAGE = '/src/assets/images/hero_fodder_warehouse_1797009344809.jpg';
-export const GIR_COW_BANNER_IMAGE = '/src/assets/images/gir_cow_fodder_1797009345563.jpg';
+export const HERO_WAREHOUSE_IMAGE = '/src/assets/images/hero_fodder_warehouse_1797009344809.jpg?v=2';
+export const GIR_COW_BANNER_IMAGE = '/src/assets/images/gir_cow_fodder_1797009345563.jpg?v=2';
 
 export const DEFAULT_GRAPHIC_PHOTOS: Record<string, string> = {
-  soya: '/src/assets/images/fodder_soya_husk_1797009346339.jpg',
-  punjab_wheat: '/src/assets/images/fodder_wheat_straw_1797009354359.jpg',
-  kadba: '/src/assets/images/fodder_kadba_kutti_1797009346006.jpg',
-  silage: '/src/assets/images/fodder_corn_silage_1797009374014.jpg',
-  bhopal_wheat: '/src/assets/images/fodder_bhopal_wheat_1797065512946.jpg',
-  tur_phalli: '/src/assets/images/fodder_tur_phalli_1797065514008.jpg',
-  tur_bhusa: '/src/assets/images/fodder_tur_bhusa_1797065514812.jpg',
-  chana: '/src/assets/images/fodder_chana_bhusa_1797065515059.jpg',
-  haripatti: '/src/assets/images/fodder_haripatti_1797065515764.jpg',
-  tush: '/src/assets/images/fodder_tush_bhusa_1797065516446.jpg',
+  soya: '/src/assets/images/fodder_soya_husk_1797009346339.jpg?v=2',
+  punjab_wheat: '/src/assets/images/fodder_wheat_straw_1797009354359.jpg?v=2',
+  kadba: '/src/assets/images/fodder_kadba_kutti_1797009346006.jpg?v=2',
+  silage: '/src/assets/images/regenerated_image_1797074909972.png?v=2',
+  bhopal_wheat: '/src/assets/images/fodder_bhopal_wheat_1797065512946.jpg?v=2',
+  tur_phalli: '/src/assets/images/fodder_tur_phalli_1797065514008.jpg?v=2',
+  tur_bhusa: '/src/assets/images/fodder_tur_bhusa_1797065514812.jpg?v=2',
+  chana: '/src/assets/images/fodder_chana_bhusa_1797065515059.jpg?v=2',
+  haripatti: '/src/assets/images/fodder_haripatti_1797065515764.jpg?v=2',
+  tush: '/src/assets/images/fodder_tush_bhusa_1797065516446.jpg?v=2',
+  generic: '/src/assets/images/fodder_maka_dane_1797076367385.jpg?v=2',
 };
 
 export const INITIAL_STOCK_ITEMS: StockItem[] = [
@@ -27,7 +28,7 @@ export const INITIAL_STOCK_ITEMS: StockItem[] = [
     packingEn: '',
     packingMr: '',
     available: true,
-    imageUrl: '/src/assets/images/fodder_soya_husk_1797009346339.jpg',
+    imageUrl: '/src/assets/images/fodder_soya_husk_1797009346339.jpg?v=2',
     graphicType: 'soya',
     isDefaultSeed: true,
   },
@@ -41,7 +42,7 @@ export const INITIAL_STOCK_ITEMS: StockItem[] = [
     packingEn: '50 kg Packing',
     packingMr: '50 किलो पॅकिंग',
     available: true,
-    imageUrl: '/src/assets/images/fodder_wheat_straw_1797009354359.jpg',
+    imageUrl: '/src/assets/images/fodder_wheat_straw_1797009354359.jpg?v=2',
     graphicType: 'punjab_wheat',
     isDefaultSeed: true,
   },
@@ -55,7 +56,7 @@ export const INITIAL_STOCK_ITEMS: StockItem[] = [
     packingEn: '50 kg Packing',
     packingMr: '50 किलो पॅकिंग',
     available: true,
-    imageUrl: '/src/assets/images/fodder_kadba_kutti_1797009346006.jpg',
+    imageUrl: '/src/assets/images/fodder_kadba_kutti_1797009346006.jpg?v=2',
     graphicType: 'kadba',
     isDefaultSeed: true,
   },
@@ -69,7 +70,7 @@ export const INITIAL_STOCK_ITEMS: StockItem[] = [
     packingEn: '50 kg Packing',
     packingMr: '50 किलो पॅकिंग',
     available: true,
-    imageUrl: '/src/assets/images/fodder_corn_silage_1797009374014.jpg',
+    imageUrl: '/src/assets/images/regenerated_image_1797074909972.png?v=2',
     graphicType: 'silage',
     isDefaultSeed: true,
   },
@@ -83,7 +84,7 @@ export const INITIAL_STOCK_ITEMS: StockItem[] = [
     packingEn: '50 kg Packing',
     packingMr: '50 किलो पॅकिंग',
     available: true,
-    imageUrl: '/src/assets/images/fodder_bhopal_wheat_1797065512946.jpg',
+    imageUrl: '/src/assets/images/fodder_bhopal_wheat_1797065512946.jpg?v=2',
     graphicType: 'bhopal_wheat',
     isDefaultSeed: true,
   },
@@ -91,28 +92,28 @@ export const INITIAL_STOCK_ITEMS: StockItem[] = [
     id: 'tur-phalli',
     order: 6,
     nameEn: 'Tur Phalli (Pigeon Pea Pods)',
-    nameMr: 'तूर फळ्ली',
+    nameMr: 'तूर फल्ली',
     quantityEn: '10 Tonnes',
     quantityMr: '10 टन',
     packingEn: '50 kg Packing',
     packingMr: '50 किलो पॅकिंग',
     available: true,
-    imageUrl: '/src/assets/images/fodder_tur_phalli_1797065514008.jpg',
+    imageUrl: '/src/assets/images/fodder_tur_phalli_1797065514008.jpg?v=2',
     graphicType: 'tur_phalli',
     isDefaultSeed: true,
   },
   {
-    id: 'machine-tur-bhusa',
+    id: 'maka-dane',
     order: 7,
-    nameEn: 'Machine-Processed Tur Bhusa',
-    nameMr: 'तूर भुसा मशीन माल',
+    nameEn: 'Maize Grains (Corn)',
+    nameMr: 'मका दाने',
     quantityEn: '10 Tonnes',
     quantityMr: '10 टन',
     packingEn: '50 kg Packing',
     packingMr: '50 किलो पॅकिंग',
     available: true,
-    imageUrl: '/src/assets/images/fodder_tur_bhusa_1797065514812.jpg',
-    graphicType: 'tur_bhusa',
+    imageUrl: '/src/assets/images/fodder_maka_dane_1797076367385.jpg?v=2',
+    graphicType: 'generic',
     isDefaultSeed: true,
   },
   {
@@ -125,7 +126,7 @@ export const INITIAL_STOCK_ITEMS: StockItem[] = [
     packingEn: '',
     packingMr: '',
     available: true,
-    imageUrl: '/src/assets/images/fodder_chana_bhusa_1797065515059.jpg',
+    imageUrl: '/src/assets/images/fodder_chana_bhusa_1797065515059.jpg?v=2',
     graphicType: 'chana',
     isDefaultSeed: true,
   },
@@ -139,7 +140,7 @@ export const INITIAL_STOCK_ITEMS: StockItem[] = [
     packingEn: '50 kg Packing',
     packingMr: '50 किलो पॅकिंग',
     available: true,
-    imageUrl: '/src/assets/images/fodder_haripatti_1797065515764.jpg',
+    imageUrl: '/src/assets/images/fodder_haripatti_1797065515764.jpg?v=2',
     graphicType: 'haripatti',
     isDefaultSeed: true,
   },
@@ -153,7 +154,7 @@ export const INITIAL_STOCK_ITEMS: StockItem[] = [
     packingEn: '',
     packingMr: '',
     available: true,
-    imageUrl: '/src/assets/images/fodder_tush_bhusa_1797065516446.jpg',
+    imageUrl: '/src/assets/images/fodder_tush_bhusa_1797065516446.jpg?v=2',
     graphicType: 'tush',
     isDefaultSeed: true,
   },
@@ -201,7 +202,7 @@ export const COPY = {
     aboutP1:
       'श्री साई ॲनिमल फीड कंपनी (संगमनेर, अहिल्यानगर, महाराष्ट्र) ही दुभत्या गाई, म्हशी, शेळ्या व फीड मिल्ससाठी उच्च शुद्धतेचा सुका चारा, भुसा, पेंड आणि मुरघास पुरवणारी आघाडीची कंपनी आहे.',
     aboutP2:
-      'भोपाळ, कर्नाटक आणि महाराष्ट्रातील प्रमुख कृषी भागातून थेट खरेदी करून आम्ही नियंत्रित ओलावा, उत्तम पॅकिंग आणि वेळेवर वाहतूक सुविधा देतो.',
+      '१६ वर्षांच्या अनुभवाच्या जोरावर आम्ही महाराष्ट्रासह कर्नाटक, केरळ, पंजाब, हरियाणा, राजस्थान, भोपाळ आणि इतर राज्यांमध्ये दर्जेदार पॅकिंग व वेळेवर वाहतूक सुविधेसह थेट पुरवठा करतो.',
     servicesHeading: 'आमच्या प्रमुख सेवा',
     services: [
       {
@@ -322,7 +323,7 @@ export const COPY = {
     aboutP1:
       'Shree Sai Animal Feed Company (Sangamner, Ahilyanagar, Maharashtra) is a leading wholesale supplier of high-purity dry fodder, husks, oil cakes, and corn silage for dairy cattle, buffaloes, goats, and feed mills.',
     aboutP2:
-      'Sourcing directly from prime agricultural hubs in Bhopal, Karnataka, and Maharashtra, we ensure controlled moisture, reliable packing, and punctual pan-India transport.',
+      'Backed by 16 years of experience, we supply across Maharashtra, Karnataka, Kerala, Punjab, Haryana, Rajasthan, Bhopal, and other states with controlled moisture, reliable packing, and punctual pan-India transport.',
     servicesHeading: 'Our Core Services',
     services: [
       {

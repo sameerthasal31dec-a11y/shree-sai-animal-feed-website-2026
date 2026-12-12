@@ -29,7 +29,11 @@ import {
   UserCheck,
   X,
 } from 'lucide-react';
-import { DEFAULT_GRAPHIC_PHOTOS, INITIAL_STOCK_ITEMS } from '../data/defaults';
+import {
+  DEFAULT_GRAPHIC_PHOTOS,
+  DEFAULT_OWNER_PROFILE,
+  INITIAL_STOCK_ITEMS,
+} from '../data/defaults';
 import {
   auth,
   db,
@@ -234,10 +238,14 @@ export const AdminModal: React.FC<AdminModalProps> = ({
           updatedAt: serverTimestamp(),
         });
       }
+      // Remove legacy item #7 if previously seeded before replacement with Maka Dane
+      if (stockItems.some((s) => s.id === 'machine-tur-bhusa')) {
+        batch.delete(doc(db, 'stockItems', 'machine-tur-bhusa'));
+      }
       await batch.commit();
-      flashSuccess('Published all 10 initial dry fodder stock items to Firestore.');
+      flashSuccess('Synced all 10 latest dry fodder stock items & images to Firestore.');
     } catch (err) {
-      setErrorNotice('Failed to publish initial stock items.');
+      setErrorNotice('Failed to sync stock items to Firestore.');
       try {
         handleFirestoreError(err, OperationType.WRITE, 'stockItems');
       } catch {
@@ -624,17 +632,19 @@ export const AdminModal: React.FC<AdminModalProps> = ({
 
                 {activeTab === 'stock' && (
                   <div className="flex flex-wrap items-center gap-2">
-                    {!hasFirestoreStock && (
-                      <button
-                        type="button"
-                        disabled={busy}
-                        onClick={handlePublishInitialStock}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#eb7a16] text-white text-xs font-bold hover:bg-[#d96b0c] disabled:opacity-60 transition-colors cursor-pointer"
-                      >
-                        <Upload className="w-3.5 h-3.5" />
-                        <span>Publish Initial 10 Items to Firestore</span>
-                      </button>
-                    )}
+                    <button
+                      type="button"
+                      disabled={busy}
+                      onClick={handlePublishInitialStock}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#eb7a16] text-white text-xs font-bold hover:bg-[#d96b0c] disabled:opacity-60 transition-colors cursor-pointer"
+                    >
+                      <Upload className="w-3.5 h-3.5" />
+                      <span>
+                        {hasFirestoreStock
+                          ? 'Sync Latest 10 Items & Images'
+                          : 'Publish Initial 10 Items to Firestore'}
+                      </span>
+                    </button>
                     <button
                       type="button"
                       onClick={() => setShowAddForm((prev) => !prev)}
@@ -1187,13 +1197,27 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                   onSubmit={handleSaveOwnerProfile}
                   className="bg-white rounded-2xl border border-[#dcece1] p-6 space-y-5 shadow-2xs"
                 >
-                  <div>
-                    <h3 className="text-base font-extrabold text-[#14532d]">
-                      Edit Company Owner Profile (आमच्या कंपनीचे मालक)
-                    </h3>
-                    <p className="text-xs text-slate-600 mt-1">
-                      Upload the owner&apos;s photograph and update full name, company role, and bilingual introduction.
-                    </p>
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                      <h3 className="text-base font-extrabold text-[#14532d]">
+                        Edit Company Owner Profile (आमच्या कंपनीचे मालक)
+                      </h3>
+                      <p className="text-xs text-slate-600 mt-1">
+                        Upload the owner&apos;s photograph and update full name, company role, and bilingual introduction.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setOwnerDraft({
+                          ...DEFAULT_OWNER_PROFILE,
+                          photoUrl: ownerDraft.photoUrl,
+                        })
+                      }
+                      className="px-3.5 py-2 rounded-xl border border-[#d6e8dc] bg-[#f7fbf8] text-xs font-bold text-[#14532d] hover:bg-[#eaf5ee] cursor-pointer whitespace-nowrap"
+                    >
+                      Load Latest Bio Text
+                    </button>
                   </div>
 
                   {/* Owner Photo Upload & Preview */}

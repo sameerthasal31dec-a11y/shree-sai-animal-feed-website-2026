@@ -16,7 +16,14 @@ const StockCardMedia: React.FC<{ item: StockItem; primaryName: string }> = ({
   primaryName,
 }) => {
   const [imgFailed, setImgFailed] = useState(false);
-  const resolvedUrl = item.imageUrl.trim() || DEFAULT_GRAPHIC_PHOTOS[item.graphicType] || '';
+  const rawUrl = item.imageUrl.trim();
+  const remappedUrl =
+    rawUrl === '/src/assets/images/fodder_corn_silage_1797009374014.jpg'
+      ? DEFAULT_GRAPHIC_PHOTOS.silage
+      : rawUrl.startsWith('/src/assets/images/') && !rawUrl.includes('?')
+        ? `${rawUrl}?v=2`
+        : rawUrl;
+  const resolvedUrl = remappedUrl || DEFAULT_GRAPHIC_PHOTOS[item.graphicType] || '';
   const canShowPhoto = !imgFailed && isSafeImageUrl(resolvedUrl);
 
   return (
