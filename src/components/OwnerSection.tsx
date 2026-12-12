@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Award, MapPin, MessageCircle, Phone, User } from 'lucide-react';
+import { Award, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { COPY } from '../data/defaults';
 import { buildTelUrl, buildWhatsAppUrl, isSafeImageUrl, PRIMARY_WHATSAPP } from '../lib/utils';
 import { Language, OwnerProfile } from '../types';
@@ -38,35 +38,31 @@ export const OwnerSection: React.FC<OwnerSectionProps> = ({ lang, profile }) => 
           </h2>
         </div>
 
-        <div className="bg-white rounded-3xl border border-[#d9eadf] shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
-          {/* Left Panel: Owner Photograph or Clean Editable Placeholder */}
-          <div className="lg:col-span-5 bg-[#f5faf6] border-b lg:border-b-0 lg:border-r border-[#e2efe6] flex items-center justify-center min-h-[300px] lg:min-h-[380px]">
-            {hasValidPhoto ? (
+        <div
+          className={`bg-white rounded-3xl border border-[#d9eadf] shadow-sm overflow-hidden ${
+            hasValidPhoto ? 'grid grid-cols-1 lg:grid-cols-12 items-stretch' : ''
+          }`}
+        >
+          {/* Left Panel: Shown only when an actual Owner Photograph is uploaded in Admin CMS */}
+          {hasValidPhoto && (
+            <div className="lg:col-span-5 bg-[#f5faf6] border-b lg:border-b-0 lg:border-r border-[#e2efe6] flex items-center justify-center min-h-[300px] lg:min-h-[380px]">
               <img
                 src={profile.photoUrl}
                 alt={fullName}
                 loading="lazy"
                 referrerPolicy="no-referrer"
                 onError={() => setImgFailed(true)}
-                className="w-full h-full object-cover max-h-[440px]"
+                className="w-full h-full object-cover max-h-[460px]"
               />
-            ) : (
-              <div className="px-8 py-12 text-center flex flex-col items-center justify-center">
-                <div className="w-24 h-24 rounded-full bg-white border border-[#d6e9dc] flex items-center justify-center text-[#196e35] shadow-xs mb-5">
-                  <User className="w-10 h-10 stroke-[1.75]" />
-                </div>
-                <p className="text-base font-extrabold text-[#14532d] mb-1.5">
-                  {t.ownerPhotoPending}
-                </p>
-                <p className="text-xs font-medium text-slate-500">
-                  {t.ownerPhotoSub}
-                </p>
-              </div>
-            )}
-          </div>
+            </div>
+          )}
 
-          {/* Right Panel: Owner Name, Role, Introduction & Direct Actions */}
-          <div className="lg:col-span-7 p-8 sm:p-10 lg:p-12 flex flex-col justify-center">
+          {/* Owner Name, Role, Introduction & Direct Actions */}
+          <div
+            className={`${
+              hasValidPhoto ? 'lg:col-span-7' : 'w-full'
+            } p-8 sm:p-10 lg:p-12 flex flex-col justify-center`}
+          >
             <p className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#eb7a16] mb-3">
               <Award className="w-4 h-4 shrink-0" />
               <span>{t.brandFull}</span>
@@ -86,9 +82,24 @@ export const OwnerSection: React.FC<OwnerSectionProps> = ({ lang, profile }) => 
               </p>
             </div>
 
-            <p className="text-[15.5px] text-slate-700 leading-relaxed mb-7">
-              {intro}
-            </p>
+            <div className="space-y-3.5 text-[15.5px] text-slate-700 leading-relaxed mb-7">
+              {intro
+                .split(/\n\s*\n/)
+                .map((paragraph) => paragraph.trim())
+                .filter(Boolean)
+                .map((paragraph, idx, arr) => (
+                  <p
+                    key={idx}
+                    className={
+                      arr.length > 1 && idx === arr.length - 1
+                        ? 'font-semibold text-[#14532d]'
+                        : undefined
+                    }
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+            </div>
 
             <div className="pt-5 border-t border-[#e8f2eb]">
               <p className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 mb-5">

@@ -3,6 +3,19 @@ import { OwnerProfile, StockItem } from '../types';
 export const HERO_WAREHOUSE_IMAGE = '/src/assets/images/hero_fodder_warehouse_1797009344809.jpg';
 export const GIR_COW_BANNER_IMAGE = '/src/assets/images/gir_cow_fodder_1797009345563.jpg';
 
+export const DEFAULT_GRAPHIC_PHOTOS: Record<string, string> = {
+  soya: '/src/assets/images/fodder_soya_husk_1797009346339.jpg',
+  punjab_wheat: '/src/assets/images/fodder_wheat_straw_1797009354359.jpg',
+  kadba: '/src/assets/images/fodder_kadba_kutti_1797009346006.jpg',
+  silage: '/src/assets/images/fodder_corn_silage_1797009374014.jpg',
+  bhopal_wheat: '/src/assets/images/fodder_bhopal_wheat_1797065512946.jpg',
+  tur_phalli: '/src/assets/images/fodder_tur_phalli_1797065514008.jpg',
+  tur_bhusa: '/src/assets/images/fodder_tur_bhusa_1797065514812.jpg',
+  chana: '/src/assets/images/fodder_chana_bhusa_1797065515059.jpg',
+  haripatti: '/src/assets/images/fodder_haripatti_1797065515764.jpg',
+  tush: '/src/assets/images/fodder_tush_bhusa_1797065516446.jpg',
+};
+
 export const INITIAL_STOCK_ITEMS: StockItem[] = [
   {
     id: 'soybean-husk',
@@ -70,7 +83,7 @@ export const INITIAL_STOCK_ITEMS: StockItem[] = [
     packingEn: '50 kg Packing',
     packingMr: '50 किलो पॅकिंग',
     available: true,
-    imageUrl: '',
+    imageUrl: '/src/assets/images/fodder_bhopal_wheat_1797065512946.jpg',
     graphicType: 'bhopal_wheat',
     isDefaultSeed: true,
   },
@@ -84,7 +97,7 @@ export const INITIAL_STOCK_ITEMS: StockItem[] = [
     packingEn: '50 kg Packing',
     packingMr: '50 किलो पॅकिंग',
     available: true,
-    imageUrl: '',
+    imageUrl: '/src/assets/images/fodder_tur_phalli_1797065514008.jpg',
     graphicType: 'tur_phalli',
     isDefaultSeed: true,
   },
@@ -98,7 +111,7 @@ export const INITIAL_STOCK_ITEMS: StockItem[] = [
     packingEn: '50 kg Packing',
     packingMr: '50 किलो पॅकिंग',
     available: true,
-    imageUrl: '',
+    imageUrl: '/src/assets/images/fodder_tur_bhusa_1797065514812.jpg',
     graphicType: 'tur_bhusa',
     isDefaultSeed: true,
   },
@@ -112,7 +125,7 @@ export const INITIAL_STOCK_ITEMS: StockItem[] = [
     packingEn: '',
     packingMr: '',
     available: true,
-    imageUrl: '',
+    imageUrl: '/src/assets/images/fodder_chana_bhusa_1797065515059.jpg',
     graphicType: 'chana',
     isDefaultSeed: true,
   },
@@ -126,7 +139,7 @@ export const INITIAL_STOCK_ITEMS: StockItem[] = [
     packingEn: '50 kg Packing',
     packingMr: '50 किलो पॅकिंग',
     available: true,
-    imageUrl: '',
+    imageUrl: '/src/assets/images/fodder_haripatti_1797065515764.jpg',
     graphicType: 'haripatti',
     isDefaultSeed: true,
   },
@@ -140,21 +153,21 @@ export const INITIAL_STOCK_ITEMS: StockItem[] = [
     packingEn: '',
     packingMr: '',
     available: true,
-    imageUrl: '',
+    imageUrl: '/src/assets/images/fodder_tush_bhusa_1797065516446.jpg',
     graphicType: 'tush',
     isDefaultSeed: true,
   },
 ];
 
 export const DEFAULT_OWNER_PROFILE: OwnerProfile = {
-  fullNameMr: 'संस्थापक व मालक',
-  fullNameEn: 'Founder & Proprietor',
+  fullNameMr: 'श्री. नितीन रेखा हरिभाऊ खामकर',
+  fullNameEn: 'Mr. Nitin Rekha Haribhau Khamkar',
   roleMr: 'संस्थापक आणि व्यवस्थापकीय संचालक · श्री साई ॲनिमल फीड कंपनी',
   roleEn: 'Founder & Managing Director · Shree Sai Animal Feed Company',
   introMr:
-    'संगमनेर, जि. अहिल्यानगर येथून संपूर्ण भारतभर डेअरी फार्म, गोशाळा व होलसेल व्यापाऱ्यांसाठी सुका चारा खरेदी, गुणवत्ता तपासणी आणि वेळेवर वाहतूक व्यवस्थेचे नेतृत्व व मार्गदर्शन.',
+    'श्री. नितीन रेखा हरिभाऊ खामकर यांनी 2010 मध्ये शेळीपालन (Goat Farming) व्यवसायातून आपल्या व्यावसायिक प्रवासाची सुरुवात केली. सुरुवातीला शेळ्यांच्या विक्रीसोबतच ग्राहकांना योग्य जनावरांची निवड आणि संगोपनाबाबत मार्गदर्शन करत त्यांनी या क्षेत्रातील अनुभव मिळवला.\n\nजनावरांच्या आहाराचा आणि पौष्टिक चाऱ्याचा सखोल अभ्यास करून त्यांनी पशुखाद्य व्यवसायात प्रवेश केला. आज 16 वर्षांच्या अनुभवाच्या जोरावर त्यांचा व्यवसाय गावाच्या मर्यादेतून विस्तारत संपूर्ण भारतभर पोहोचला आहे.\n\nसध्या कंपनीमध्ये 13 प्रकारची उत्पादने उपलब्ध असून महाराष्ट्रासह कर्नाटक, केरळ, पंजाब, हरियाणा, राजस्थान, भोपाळ आणि इतर राज्यांमध्ये उत्पादनांचा पुरवठा केला जातो.\n\nगुणवत्ता, अनुभव आणि ग्राहकांचा विश्वास हीच आमच्या यशाची खरी ओळख आहे.',
   introEn:
-    'Leading wholesale dry fodder sourcing, quality inspection, and timely all-India dispatch from Sangamner, District Ahilyanagar for dairy farms, cattle sheds, and wholesale traders.',
+    'Mr. Nitin Rekha Haribhau Khamkar began his entrepreneurial journey in 2010 through the goat farming business. Early on, alongside selling goats, he gained deep hands-on experience by guiding customers on selecting the right livestock and caring for them properly.\n\nAfter thoroughly studying livestock nutrition and wholesome fodder, he expanded into the animal feed business. Today, backed by 16 years of experience, his business has grown beyond village boundaries to serve customers across India.\n\nCurrently, the company offers 13 types of products and supplies across Maharashtra as well as Karnataka, Kerala, Punjab, Haryana, Rajasthan, Bhopal, and other states.\n\nQuality, experience, and customer trust are the true hallmarks of our success.',
   photoUrl: '',
   phone: '7588606075',
   whatsapp: '9370589002',

@@ -29,7 +29,7 @@ import {
   UserCheck,
   X,
 } from 'lucide-react';
-import { INITIAL_STOCK_ITEMS } from '../data/defaults';
+import { DEFAULT_GRAPHIC_PHOTOS, INITIAL_STOCK_ITEMS } from '../data/defaults';
 import {
   auth,
   db,
@@ -1070,9 +1070,16 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                               <div className="flex items-center gap-4 min-w-0">
                                 <div className="w-20 h-16 rounded-xl overflow-hidden bg-[#f2f7f3] shrink-0 border border-[#e3efe7]">
-                                  {isSafeImageUrl(item.imageUrl) ? (
+                                  {isSafeImageUrl(
+                                    item.imageUrl.trim() ||
+                                      DEFAULT_GRAPHIC_PHOTOS[item.graphicType] ||
+                                      ''
+                                  ) ? (
                                     <img
-                                      src={item.imageUrl}
+                                      src={
+                                        item.imageUrl.trim() ||
+                                        DEFAULT_GRAPHIC_PHOTOS[item.graphicType]
+                                      }
                                       alt={item.nameEn}
                                       className="w-full h-full object-cover"
                                     />

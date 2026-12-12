@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { MapPin, MessageCircle, Package, Phone, Scale } from 'lucide-react';
-import { COPY, GIR_COW_BANNER_IMAGE } from '../data/defaults';
+import { COPY, DEFAULT_GRAPHIC_PHOTOS, GIR_COW_BANNER_IMAGE } from '../data/defaults';
 import { buildTelUrl, buildWhatsAppUrl, isSafeImageUrl, PRIMARY_WHATSAPP } from '../lib/utils';
 import { Language, StockItem } from '../types';
 import { FodderGraphic } from './FodderGraphics';
@@ -16,13 +16,14 @@ const StockCardMedia: React.FC<{ item: StockItem; primaryName: string }> = ({
   primaryName,
 }) => {
   const [imgFailed, setImgFailed] = useState(false);
-  const canShowPhoto = !imgFailed && isSafeImageUrl(item.imageUrl);
+  const resolvedUrl = item.imageUrl.trim() || DEFAULT_GRAPHIC_PHOTOS[item.graphicType] || '';
+  const canShowPhoto = !imgFailed && isSafeImageUrl(resolvedUrl);
 
   return (
     <div className="aspect-[4/3] w-full rounded-xl overflow-hidden bg-[#f2f7f3] mb-4">
       {canShowPhoto ? (
         <img
-          src={item.imageUrl}
+          src={resolvedUrl}
           alt={primaryName}
           loading="lazy"
           referrerPolicy="no-referrer"

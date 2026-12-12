@@ -120,12 +120,12 @@
         },
         "introMr": {
           "type": "string",
-          "maxLength": 800,
+          "maxLength": 1500,
           "description": "Short introduction about the owner in Marathi."
         },
         "introEn": {
           "type": "string",
-          "maxLength": 800,
+          "maxLength": 1500,
           "description": "Short introduction about the owner in English."
         },
         "photoUrl": {

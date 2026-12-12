@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Truck } from 'lucide-react';
 import { COPY } from '../data/defaults';
 import { Language } from '../types';
@@ -8,8 +8,14 @@ interface TransportSectionProps {
   lang: Language;
 }
 
+const TRANSPORT_PHOTOS = [
+  '/assets/aistudio/truck_14_tyre_india_1796888525351_59b116cf.jpg',
+  '/src/assets/images/truck_eicher_fodder_1797066483132.jpg',
+] as const;
+
 export const TransportSection: React.FC<TransportSectionProps> = ({ lang }) => {
   const t = COPY[lang];
+  const [failedImages, setFailedImages] = useState<Record<number, boolean>>({});
 
   return (
     <section id="transport" className="bg-white py-20 lg:py-24">
@@ -33,7 +39,18 @@ export const TransportSection: React.FC<TransportSectionProps> = ({ lang }) => {
               className="rounded-2xl overflow-hidden bg-[#f8fbf9] border border-[#dfede3] shadow-sm flex flex-col"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#e8f3ec]">
-                {index === 0 ? (
+                {!failedImages[index] ? (
+                  <img
+                    src={TRANSPORT_PHOTOS[index]}
+                    alt={vehicle.title}
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    onError={() =>
+                      setFailedImages((prev) => ({ ...prev, [index]: true }))
+                    }
+                    className="w-full h-full object-cover"
+                  />
+                ) : index === 0 ? (
                   <Truck14TyreGraphic label={vehicle.title} />
                 ) : (
                   <TruckEicherGraphic label={vehicle.title} />

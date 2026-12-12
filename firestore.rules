@@ -138,8 +138,8 @@ service cloud.firestore {
         && data.fullNameEn is string && data.fullNameEn.size() <= 120
         && data.roleMr is string && data.roleMr.size() <= 160
         && data.roleEn is string && data.roleEn.size() <= 160
-        && data.introMr is string && data.introMr.size() <= 800
-        && data.introEn is string && data.introEn.size() <= 800
+        && data.introMr is string && data.introMr.size() <= 1500
+        && data.introEn is string && data.introEn.size() <= 1500
         && data.photoUrl is string && data.photoUrl.size() <= 200000
         && data.phone is string && data.phone.size() <= 24 && data.phone.matches('^[0-9+\\-\\s]*$')
         && data.whatsapp is string && data.whatsapp.size() <= 24 && data.whatsapp.matches('^[0-9+\\-\\s]*$')

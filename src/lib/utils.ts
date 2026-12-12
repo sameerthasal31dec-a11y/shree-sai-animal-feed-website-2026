@@ -12,7 +12,7 @@ export const FIELD_LIMITS = {
   imageUrl: 200000,
   ownerName: 120,
   ownerRole: 160,
-  ownerIntro: 800,
+  ownerIntro: 1500,
   ownerLocation: 160,
   phone: 24,
   enquiryName: 120,
