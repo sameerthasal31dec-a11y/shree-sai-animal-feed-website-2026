@@ -8,6 +8,7 @@ import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
 import { OwnerSection } from './components/OwnerSection';
+import { ReviewsSection } from './components/ReviewsSection';
 import { StockSection } from './components/StockSection';
 import { TransportSection } from './components/TransportSection';
 import { DEFAULT_OWNER_PROFILE, INITIAL_STOCK_ITEMS } from './data/defaults';
@@ -188,6 +189,7 @@ export default function App() {
         <StockSection lang={lang} items={stockItems} loading={stockLoading} />
         <TransportSection lang={lang} />
         <OwnerSection lang={lang} profile={ownerProfile} />
+        <ReviewsSection lang={lang} />
         <ContactSection lang={lang} stockItems={stockItems} />
       </main>
 

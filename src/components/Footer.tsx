@@ -95,14 +95,27 @@ export const Footer: React.FC<FooterProps> = ({ lang, onOpenAdmin }) => {
           </div>
         </div>
 
-        {/* Bottom Copyright + Quiet Admin CMS trigger */}
-        <div className="bg-[#114b24] border-t border-white/10">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#c7e6d1]">
-            <p>{t.footerRights}</p>
+        {/* Absolute Bottom Copyright & Developer Credit Bar */}
+        <div className="bg-[#0e3d1e] border-t border-white/15">
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-center gap-2.5 text-center">
+            <p className="text-xs text-slate-200/90 leading-relaxed max-w-4xl">
+              © 2026 Shree Sai Animal Feed and Fodder Trading Company. All Rights Reserved.{' '}
+              <span className="mx-1 text-white/40" aria-hidden="true">|</span>{' '}
+              Designed &amp; Developed by{' '}
+              <a
+                href={import.meta.env.VITE_ADSHUB_URL || 'https://adshubdigitalmarketing.com'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-white underline decoration-white/35 underline-offset-4 hover:text-[#ffad52] hover:decoration-[#ffad52] transition-colors"
+              >
+                ADSHUB Digital Marketing Services
+              </a>
+              .
+            </p>
             <button
               type="button"
               onClick={onOpenAdmin}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#c7e6d1] hover:text-white transition-colors cursor-pointer"
+              className="sm:absolute sm:right-6 lg:right-8 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300/80 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
             >
               <Lock className="w-3.5 h-3.5" />
               <span>{t.adminLink}</span>
